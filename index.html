@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze Solver</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div>
+      <h1>Maze Solver</h1>
+      <p>Race backtracking against breadth-first search.</p>
+    </div>
+    <svg class="trail" viewBox="0 0 220 70" aria-hidden="true">
+      <path d="M8 60H50V12H96V44H140V20H178V56H212" />
+      <circle cx="8" cy="60" r="6" />
+      <circle cx="212" cy="56" r="6" />
+    </svg>
+    <button id="theme">Dark theme</button>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <h2>Draw</h2>
+      <div class="seg" id="tools">
+        <button data-tool="#" class="on">Wall</button>
+        <button data-tool=".">Eraser</button>
+        <button data-tool="S">Start</button>
+        <button data-tool="E">End</button>
+      </div>
+      <h2>Maze</h2>
+      <label>Rows <output id="rowsOut">10</output><input id="rows" type="range" min="3" max="20" value="10"></label>
+      <label>Columns <output id="colsOut">10</output><input id="cols" type="range" min="3" max="20" value="10"></label>
+      <button id="random">Generate random maze</button>
+      <button id="blank">Clear walls</button>
+      <button id="save">Save as maze.txt</button>
+      <label class="file">Open a maze file<input id="file" type="file" accept=".txt"></label>
+    </aside>
+
+    <div>
+      <div class="player panel">
+        <button id="solve" class="primary">Solve maze</button>
+        <button id="back" aria-label="Step back">&#9664;</button>
+        <button id="play" disabled>Play</button>
+        <button id="next" aria-label="Step forward">&#9654;</button>
+        <input id="seek" type="range" min="0" max="0" value="0" aria-label="Search progress">
+        <label>Speed <select id="speed">
+            <option value="200">Slow</option>
+            <option value="80" selected>Normal</option>
+            <option value="20">Fast</option>
+          </select></label>
+      </div>
+
+      <div class="boards">
+        <section class="panel bt">
+          <h3>Backtracking</h3>
+          <div class="stats">
+            <div><b id="btSeen">0</b>cells visited</div>
+            <div><b id="btLen">–</b>path steps</div>
+          </div>
+          <div class="board" id="bt"></div>
+        </section>
+        <section class="panel bfs">
+          <h3>Breadth-first search</h3>
+          <div class="stats">
+            <div><b id="bfsSeen">0</b>cells visited</div>
+            <div><b id="bfsLen">–</b>path steps</div>
+          </div>
+          <div class="board" id="bfs"></div>
+        </section>
+      </div>
+
+      <div class="panel">
+        <h3>Result</h3>
+        <p id="summary" role="status"></p>
+        <div id="bars"></div>
+        <p class="legend"><i class="k wall"></i>Wall <i class="k seen"></i>Explored <i class="k now"></i>Checking / path
+        </p>
+        <details>
+          <summary>How the two differ</summary>
+          <p>Backtracking follows one direction until it hits a dead end, then returns. BFS spreads out one step at a
+            time, so its first path is the shortest. Both take O(R × C) time and space.</p>
+        </details>
+        <p class="hint">Keys: Space plays or pauses, arrow keys step, Enter solves when no button is selected.</p>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
