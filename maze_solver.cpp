@@ -1,6 +1,3 @@
-// Maze Solver web server (Backtracking + BFS).
-// Windows: g++ server.cpp -o server -lws2_32
-// Linux/Mac: g++ server.cpp -o server
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -24,7 +21,7 @@ using namespace std;
 
 const int MAX = 20;
 const int PORT = 8081;
-const int dRow[4] = {-1, 1, 0, 0}; // up, down, left, right
+const int dRow[4] = {-1, 1, 0, 0}; 
 const int dCol[4] = {0, 0, -1, 1};
 
 struct Position
@@ -33,7 +30,6 @@ struct Position
     Position(int r = 0, int c = 0) : row(r), col(c) {}
 };
 
-// Queue (FIFO) on a circular array.
 class Queue
 {
     Position items[MAX * MAX];
@@ -61,7 +57,6 @@ public:
     }
 };
 
-// A list of cells, sent to the browser as JSON numbers (row * cols + col).
 struct CellList
 {
     int cells[MAX * MAX];
@@ -114,13 +109,12 @@ class Maze
                 return true;
             }
         }
-        return false; // dead end
+        return false; 
     }
 
 public:
     CellList btVisit, btPath, bfsVisit, bfsPath;
 
-    // Reads "rows cols" then the maze rows. Returns "" on success, else an error.
     string load(const string &text)
     {
         istringstream in(text);
@@ -197,7 +191,7 @@ public:
         }
         if (found)
         {
-            Position p = end; // walk back E -> S
+            Position p = end; 
             while (!(p.row == startRow && p.col == startCol))
             {
                 bfsPath.add(p.row * cols + p.col);
@@ -235,7 +229,6 @@ void respond(SOCKET client, const string &status, const string &type, const stri
     }
 }
 
-// Reads the headers, then as many body bytes as Content-Length says.
 bool readRequest(SOCKET client, string &head, string &body)
 {
     string data;
@@ -285,7 +278,6 @@ void handle(SOCKET client)
         return;
     }
 
-    // Only these files can be requested.
     string name, type;
     if (path == "/")
     {
@@ -331,7 +323,7 @@ int main()
 #endif
     sockaddr_in address = sockaddr_in();
     address.sin_family = AF_INET;
-    address.sin_addr.s_addr = inet_addr("127.0.0.1"); // this computer only
+    address.sin_addr.s_addr = inet_addr("127.0.0.1"); 
     address.sin_port = htons(PORT);
 
     if (bind(server, (sockaddr *)&address, sizeof(address)) != 0 || listen(server, 10) != 0)
@@ -353,7 +345,6 @@ int main()
             continue;
         timeval timeout = {2, 0};
 #endif
-        // Stops an idle browser connection from blocking the server.
         setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, (const char *)&timeout, sizeof(timeout));
         handle(client);
         CLOSE(client);
