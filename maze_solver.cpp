@@ -23,7 +23,7 @@ typedef int SOCKET;
 using namespace std;
 
 const int MAX = 20;
-const int PORT = 8080;
+const int PORT = 8081;
 const int dRow[4] = {-1, 1, 0, 0}; // up, down, left, right
 const int dCol[4] = {0, 0, -1, 1};
 

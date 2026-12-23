@@ -1,0 +1,12 @@
+Maze solver algorithm by back tracking and breadth first search
+Team Members 
+
+Name:
+    Maryam Shabir 
+Roll No:
+    FA25-BCS-079
+
+Name:
+    Faiqa Ajmal
+Roll No:
+    FA25-BCS-073
